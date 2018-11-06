@@ -6,6 +6,7 @@ package wallet
 
 import (
 	"github.com/btcsuite/btclog"
+	"github.com/btcsuite/btcwallet/waddrmgr"
 	"github.com/btcsuite/btcwallet/walletdb/migration"
 )
 
@@ -32,6 +33,7 @@ func UseLogger(logger btclog.Logger) {
 	log = logger
 
 	migration.UseLogger(logger)
+	waddrmgr.UseLogger(logger)
 }
 
 // LogClosure is a closure that can be printed with %v to be used to
